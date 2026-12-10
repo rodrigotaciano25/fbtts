@@ -11,11 +11,14 @@ import java.nio.file.Files;
 @RestController
 public class MethodController {
 
+    @org.springframework.beans.factory.annotation.Value("${fbtts.data-dir}")
+    private String dataDir;
+
     @GetMapping("/methods")
     public ResponseEntity<String> getMethods() throws IOException {
-        String filePath = "C:\\Users\\rodyt\\OneDrive\\Ambiente de Trabalho\\React Native TFC\\StickerSmash - Cópia\\JSON\\methods.json";
+        java.nio.file.Path filePath = java.nio.file.Paths.get(dataDir, "methods.json");
 
-        File file = new File(filePath);
+        File file = filePath.toFile();
         byte[] jsonData = Files.readAllBytes(file.toPath());
         String data = new String(jsonData, StandardCharsets.UTF_8);
 
@@ -24,9 +27,9 @@ public class MethodController {
 
     @GetMapping("/methods/matches")
     public ResponseEntity<String> getMatches() throws IOException {
-        String filePath = "C:\\Users\\rodyt\\OneDrive\\Ambiente de Trabalho\\React Native TFC\\StickerSmash - Cópia\\JSON\\matches.json";
+        java.nio.file.Path filePath = java.nio.file.Paths.get(dataDir, "matches.json");
 
-        File file = new File(filePath);
+        File file = filePath.toFile();
         byte[] jsonData = Files.readAllBytes(file.toPath());
         String data = new String(jsonData, StandardCharsets.UTF_8);
 
