@@ -11,12 +11,15 @@ import java.nio.file.Files;
 @RestController
 public class LeagueController {
 
+    @org.springframework.beans.factory.annotation.Value("${fbtts.data-dir}")
+    private String dataDir;
+
     @GetMapping("/leagues")
     public ResponseEntity<String> getLeagues() throws IOException {
 
-        String filePath = "C:\\Users\\rodyt\\OneDrive\\Ambiente de Trabalho\\React Native TFC\\StickerSmash - Cópia\\JSON\\leagues.json";
+        java.nio.file.Path filePath = java.nio.file.Paths.get(dataDir, "leagues.json");
 
-        File file = new File(filePath);
+        File file = filePath.toFile();
         byte[] jsonData = Files.readAllBytes(file.toPath());
         String data = new String(jsonData, StandardCharsets.UTF_8);
 
@@ -25,9 +28,9 @@ public class LeagueController {
 
     @GetMapping("/leaguedetailed")
     public ResponseEntity<String> getLeagueDetailed() throws IOException {
-        String filePath = "C:\\Users\\rodyt\\OneDrive\\Ambiente de Trabalho\\React Native TFC\\StickerSmash - Cópia\\JSON\\bundesliga1.json";
+        java.nio.file.Path filePath = java.nio.file.Paths.get(dataDir, "bundesliga1.json");
 
-        File file = new File(filePath);
+        File file = filePath.toFile();
         byte[] jsonData = Files.readAllBytes(file.toPath());
         String data = new String(jsonData, StandardCharsets.UTF_8);
 

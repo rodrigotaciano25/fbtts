@@ -32,7 +32,6 @@ public class AuthenticationController {
     @PostMapping("/login")
     public ResponseEntity login(@RequestBody AuthenticationDTO data) {
         try {
-            System.out.println("Email: " + data.email() + ", Password: " + data.password());
 
             User user = userRepository.findByEmail(data.email());
             if (user == null) {
